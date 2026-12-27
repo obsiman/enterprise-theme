@@ -49,6 +49,7 @@ for (const [mode, palette] of Object.entries(palettes)) {
     assert.ok(contrast(palette.surface, palette[role]) >= 4.5, `${mode} ${role} text fails WCAG AA.`);
   }
   assert.ok(contrast(palette.accent, palette.onAccent) >= 4.5, `${mode} CTA text fails WCAG AA.`);
+  assert.ok(contrast(palette.danger, palette.onAccent) >= 4.5, `${mode} destructive button text fails WCAG AA.`);
   assert.ok(contrast(palette.surface, palette.focus) >= 3, `${mode} focus indicator fails the 3:1 boundary threshold.`);
   assert.ok(contrast(palette.surface, palette.boundary) >= 3, `${mode} control boundary fails the 3:1 threshold.`);
 }

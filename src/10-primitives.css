@@ -66,6 +66,7 @@ body {
   --enterprise-code-radius: 10px;
   --enterprise-property-row-height: 30px;
   --enterprise-nav-item-height: 30px;
+  --enterprise-nav-item-opacity: 0.65;
   --enterprise-interface-font-size: 13px;
   --enterprise-interface-density: 1;
   --enterprise-motion-duration: 140ms;
@@ -77,7 +78,6 @@ body {
   --enterprise-radius-pill: 999px;
   --enterprise-space-1: 4px;
   --enterprise-space-2: 8px;
-  --enterprise-space-3: 12px;
   --enterprise-space-4: 16px;
   --enterprise-space-5: 24px;
   --enterprise-space-6: 32px;
