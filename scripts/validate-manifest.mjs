@@ -11,7 +11,7 @@ assert.equal(manifest.author, "Bruno");
 assert.match(manifest.authorUrl, /^https:\/\/github\.com\/[a-z0-9-]+\/?$/i);
 assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
 assert.equal(manifest.version, packageJson.version, "Manifest and package versions differ.");
-assert.equal(manifest.minAppVersion, "1.13.7", "Enterprise targets the current public desktop release.");
+assert.equal(manifest.minAppVersion, "1.13.7", "1.13.7 is the oldest release Enterprise supports.");
 assert.deepEqual(versions, { [manifest.version]: manifest.minAppVersion }, "versions.json must contain the current version contract only.");
 
 console.log("Manifest and version validation passed.");

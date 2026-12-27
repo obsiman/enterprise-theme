@@ -2,16 +2,7 @@
 
 Enterprise is a typography-led Obsidian theme with a quiet graphite dark mode, warm-paper light mode, restrained orange interaction, flat surfaces, hairline structure, and a short physical-marker stroke beneath page titles. Content stays visually dominant over application chrome.
 
-The theme targets the current Obsidian 1.13 architecture only:
-
-* Desktop: Obsidian 1.13.7 public
-* Mobile: Obsidian 1.13.8 public
-
-Enterprise does not provide backwards compatibility for pre-1.13 releases.
-
-## Screenshots
-
-Capture the runtime references as `screenshots/enterprise-dark.png`, `screenshots/enterprise-light.png`, and a 512×288 `screenshot.png` after following `test/runtime/RUNTIME_CHECKLIST.md`.
+Enterprise requires Obsidian 1.13.7 or later. It does not support earlier releases.
 
 ## Install
 

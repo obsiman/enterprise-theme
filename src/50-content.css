@@ -37,7 +37,9 @@
 .cm-highlight,
 .cm-formatting-highlight {
   color: inherit;
-  background: var(--enterprise-highlight);
+
+  /* Obsidian sets --highlight-background per color on ==🔴text== highlights. */
+  background-color: var(--highlight-background, var(--enterprise-highlight));
   border-radius: var(--enterprise-radius-micro);
   box-decoration-break: clone;
 }
@@ -131,11 +133,6 @@ body.enterprise-disable-handwriting .cm-hashtag {
   border-inline-start: var(--enterprise-divider-width) solid var(--enterprise-control-border);
   padding-inline-start: var(--enterprise-space-4);
   background: var(--embed-background);
-}
-
-.markdown-rendered ul,
-.markdown-rendered ol {
-  padding-inline-start: calc(var(--enterprise-space-5) + var(--enterprise-space-1));
 }
 
 .markdown-rendered li + li {

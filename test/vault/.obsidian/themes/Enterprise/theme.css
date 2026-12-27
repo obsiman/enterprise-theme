@@ -925,6 +925,7 @@ body {
   --enterprise-code-radius: 10px;
   --enterprise-property-row-height: 30px;
   --enterprise-nav-item-height: 30px;
+  --enterprise-nav-item-opacity: 0.65;
   --enterprise-interface-font-size: 13px;
   --enterprise-interface-density: 1;
   --enterprise-motion-duration: 140ms;
@@ -936,7 +937,6 @@ body {
   --enterprise-radius-pill: 999px;
   --enterprise-space-1: 4px;
   --enterprise-space-2: 8px;
-  --enterprise-space-3: 12px;
   --enterprise-space-4: 16px;
   --enterprise-space-5: 24px;
   --enterprise-space-6: 32px;
@@ -1153,8 +1153,8 @@ body.enterprise-preset-high-contrast.theme-light {
   --enterprise-accent-strong: color-mix(in oklch, var(--enterprise-accent) 24%, transparent);
   --enterprise-highlight: color-mix(in oklch, var(--enterprise-highlight-color) calc(var(--enterprise-highlight-opacity) * 100%), transparent);
   --enterprise-hover: color-mix(in oklch, var(--enterprise-text-normal) 8%, transparent);
-  --enterprise-error-background: color-mix(in oklch, var(--enterprise-danger) 16%, transparent);
-  --enterprise-error-background-hover: color-mix(in oklch, var(--enterprise-danger) 24%, transparent);
+  --enterprise-error-background: var(--enterprise-danger);
+  --enterprise-error-background-hover: color-mix(in oklch, var(--enterprise-danger) 88%, var(--enterprise-text-normal));
   --enterprise-success-background: color-mix(in oklch, var(--enterprise-success) 16%, transparent);
   --enterprise-message-background: color-mix(in oklch, var(--enterprise-surface-overlay) 92%, var(--enterprise-text-normal));
   --enterprise-shadow-color: color-mix(in oklch, var(--enterprise-shadow-base) calc(var(--enterprise-shadow-strength) * 100%), transparent);
@@ -1214,6 +1214,7 @@ body.enterprise-preset-high-contrast.theme-light {
   --text-success: var(--enterprise-success);
   --text-selection: var(--enterprise-highlight);
   --text-highlight-bg: var(--enterprise-highlight);
+  --highlight-opacity: calc(var(--enterprise-highlight-opacity) * 100%);
   --caret-color: var(--enterprise-caret-color);
   --interactive-normal: var(--enterprise-surface-tertiary);
   --interactive-hover: var(--enterprise-surface-overlay);
@@ -1271,6 +1272,7 @@ body.enterprise-preset-high-contrast.theme-light {
   --link-external-color: var(--enterprise-link-color);
   --link-external-color-hover: var(--enterprise-link-hover-color);
   --link-unresolved-color: var(--enterprise-text-faint);
+  --link-unresolved-opacity: 1;
   --blockquote-border-color: var(--enterprise-control-border);
   --blockquote-color: var(--enterprise-hand-color);
   --code-background: var(--enterprise-surface-secondary);
@@ -1284,14 +1286,20 @@ body.enterprise-preset-high-contrast.theme-light {
   --code-string: var(--enterprise-success);
   --code-tag: var(--enterprise-danger);
   --code-value: var(--enterprise-warning);
+  --code-radius: var(--enterprise-code-radius);
+  --code-padding-x: var(--enterprise-code-padding);
+  --code-padding-y: var(--enterprise-code-padding);
+  --code-inline-background: var(--code-background);
+  --code-inline-border-color: var(--enterprise-hairline);
+  --code-inline-border-width: var(--enterprise-divider-width);
+  --code-inline-radius: var(--enterprise-radius-micro);
   --table-background: transparent;
   --table-border-color: var(--enterprise-hairline);
   --table-header-background: var(--enterprise-surface-secondary);
   --table-header-background-hover: var(--enterprise-surface-tertiary);
   --table-row-background-hover: var(--enterprise-hover);
-  --table-row-background-selected: var(--enterprise-accent-strong);
+  --table-selection: var(--enterprise-accent-strong);
   --table-text-color: var(--enterprise-text-normal);
-  --table-cell-padding: var(--enterprise-table-cell-padding);
   --checkbox-color: var(--enterprise-accent);
   --checkbox-color-hover: var(--enterprise-accent-hover);
   --checkbox-border-color: var(--enterprise-control-border);
@@ -1309,7 +1317,7 @@ body.enterprise-preset-high-contrast.theme-light {
   --nav-item-color-hover: var(--enterprise-text-normal);
   --nav-item-color-active: var(--enterprise-text-normal);
   --nav-item-background-hover: var(--enterprise-hover);
-  --nav-item-background-active: var(--enterprise-accent-soft);
+  --nav-item-background-active: transparent;
   --nav-indentation-guide-color: var(--enterprise-hairline);
   --tab-background-active: var(--enterprise-surface-primary);
   --tab-text-color: var(--enterprise-text-faint);
@@ -1340,9 +1348,7 @@ body.enterprise-preset-high-contrast.theme-light {
   --metadata-input-background-hover: var(--enterprise-hover);
   --metadata-input-text-color: var(--enterprise-text-normal);
   --metadata-label-text-color: var(--enterprise-text-faint);
-  --metadata-label-text-color-hover: var(--enterprise-text-muted);
   --metadata-label-font: var(--enterprise-font-mono);
-  --metadata-row-height: var(--enterprise-property-row-height);
   --scrollbar-bg: transparent;
   --scrollbar-thumb-bg: var(--enterprise-control-border);
   --scrollbar-active-thumb-bg: var(--enterprise-text-faint);
@@ -1364,8 +1370,6 @@ body.enterprise-preset-high-contrast.theme-light {
   --canvas-background: var(--enterprise-surface-primary);
   --canvas-card-label-color: var(--enterprise-text-faint);
   --canvas-dot-pattern: var(--enterprise-hairline);
-  --canvas-card-background: var(--enterprise-surface-secondary);
-  --canvas-card-border-color: var(--enterprise-hairline);
   --graph-node: var(--enterprise-text-normal);
   --graph-text: var(--enterprise-text-muted);
   --graph-line: var(--enterprise-control-border);
@@ -1373,14 +1377,22 @@ body.enterprise-preset-high-contrast.theme-light {
   --graph-node-focused: var(--enterprise-accent);
   --graph-node-tag: var(--enterprise-color-purple);
   --graph-node-attachment: var(--enterprise-color-cyan);
-  --graph-node-color: var(--enterprise-color-blue);
 
   /* Current Settings and form surfaces. */
   --setting-items-background: var(--enterprise-surface-primary);
   --setting-items-border-color: var(--enterprise-hairline);
   --setting-group-heading-color: var(--enterprise-text-heading-secondary);
-  --setting-group-heading-border-color: var(--enterprise-hairline);
   --input-shadow: none;
+  --input-border-width: var(--enterprise-divider-width);
+  --input-border-width-focus: var(--enterprise-focus-ring-width);
+  --dropdown-background: var(--enterprise-surface-secondary);
+  --dropdown-background-hover: var(--enterprise-surface-tertiary);
+
+  /* Obsidian defaults notice text to near-white, which needs a dark surface. */
+  --notice-background: var(--enterprise-surface-overlay);
+  --notice-color: var(--enterprise-text-normal);
+  --notice-border: var(--enterprise-divider-width) solid var(--enterprise-hairline);
+  --footnote-ref-background-hover: var(--enterprise-accent-soft);
 }
 
 .theme-dark {
@@ -1647,7 +1659,9 @@ b,
 .cm-highlight,
 .cm-formatting-highlight {
   color: inherit;
-  background: var(--enterprise-highlight);
+
+  /* Obsidian sets --highlight-background per color on ==🔴text== highlights. */
+  background-color: var(--highlight-background, var(--enterprise-highlight));
   border-radius: var(--enterprise-radius-micro);
   box-decoration-break: clone;
 }
@@ -1743,11 +1757,6 @@ body.enterprise-disable-handwriting .cm-hashtag {
   background: var(--embed-background);
 }
 
-.markdown-rendered ul,
-.markdown-rendered ol {
-  padding-inline-start: calc(var(--enterprise-space-5) + var(--enterprise-space-1));
-}
-
 .markdown-rendered li + li {
   margin-block-start: var(--enterprise-list-spacing);
 }
@@ -1790,7 +1799,6 @@ body.enterprise-disable-handwriting .cm-hashtag {
 }
 
 .callout-title {
-  padding-inline-start: var(--enterprise-space-3);
   font-family: var(--enterprise-font-mono);
   font-size: 0.78em;
   font-weight: var(--enterprise-bold-weight);
@@ -1884,6 +1892,8 @@ body.enterprise-disable-handwriting .cm-hashtag {
   text-align: end;
 }
 
+/* Set only the border color. Obsidian owns each input's border style and
+   background, so borderless inputs such as property names stay borderless. */
 /* stylelint-disable-next-line no-descending-specificity -- form defaults intentionally precede the note-specific task control. */
 input[type="text"],
 input[type="search"],
@@ -1891,22 +1901,23 @@ input[type="email"],
 input[type="password"],
 input[type="number"],
 input[type="date"],
-textarea,
+textarea {
+  border-color: var(--enterprise-control-border);
+}
+
+/* Avoid the background shorthand here because it resets the arrow icon's
+   position and repeat values. */
 select,
 .dropdown {
   border: var(--enterprise-divider-width) solid var(--enterprise-control-border);
-  border-radius: var(--enterprise-radius-style);
-  background: var(--enterprise-surface-secondary);
-  color: var(--enterprise-text-normal);
 }
 
-input:focus-visible,
-textarea:focus-visible,
+/* Text inputs use Obsidian's focus ring through --input-border-width-focus.
+   The note editor is a role="textbox" element and must not be outlined. */
 select:focus-visible,
 button:focus-visible,
 .clickable-icon:focus-visible,
-[role="button"]:focus-visible,
-[role="textbox"]:focus-visible {
+[role="button"]:focus-visible {
   outline: var(--enterprise-focus-ring-width) solid var(--enterprise-accent);
   outline-offset: var(--enterprise-radius-micro);
 }
@@ -1932,6 +1943,12 @@ input[type="checkbox"] {
 input[type="checkbox"]:checked {
   border-color: var(--enterprise-accent);
   background-color: var(--enterprise-accent);
+}
+
+.notice {
+  border: var(--notice-border);
+  background-color: var(--notice-background);
+  color: var(--notice-color);
 }
 
 .tooltip {
@@ -1971,7 +1988,7 @@ body.enterprise-disable-handwriting .tooltip {
 }
 
 .metadata-property-value,
-.metadata-property-value input,
+.metadata-property-value input:not([type="checkbox"]),
 .metadata-property-value textarea {
   min-height: var(--enterprise-property-row-height);
 }
@@ -2019,10 +2036,6 @@ body.enterprise-disable-handwriting .tooltip {
 
 .nav-folder-title {
   font-weight: var(--enterprise-bold-weight);
-}
-
-.nav-file-title.is-active {
-  box-shadow: inset var(--enterprise-divider-width) 0 0 var(--enterprise-accent);
 }
 
 .workspace-tab-header.is-active::before,
@@ -2092,20 +2105,25 @@ body.enterprise-compact-interface .view-header {
   background: var(--enterprise-hover);
 }
 
-.tree-item-self.mod-active {
-  color: var(--enterprise-text-normal);
-  background: var(--enterprise-accent-soft);
-}
-
 .search-result-file-title,
 .nav-file-title-content,
 .nav-folder-title-content {
   color: var(--enterprise-text-normal);
 }
 
-.search-result-file-matched-text,
-.nav-file-tag {
+.search-result-file-matched-text {
   color: var(--enterprise-text-muted);
+}
+
+.nav-file-tag {
+  color: var(--enterprise-text-faint);
+}
+
+/* The open file stays at full opacity and other items are dimmed. Items being
+   hovered, multi-selected, renamed, or dropped onto are also shown in full. */
+.nav-file-title:not(.is-active, .is-selected, .is-being-renamed, .is-being-dragged-over, :hover) .nav-file-title-content,
+.nav-folder-title:not(.is-active, .is-selected, .is-being-renamed, .is-being-dragged-over, :hover) .nav-folder-title-content {
+  opacity: var(--enterprise-nav-item-opacity);
 }
 
 

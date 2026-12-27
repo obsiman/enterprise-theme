@@ -33,6 +33,7 @@
   --text-success: var(--enterprise-success);
   --text-selection: var(--enterprise-highlight);
   --text-highlight-bg: var(--enterprise-highlight);
+  --highlight-opacity: calc(var(--enterprise-highlight-opacity) * 100%);
   --caret-color: var(--enterprise-caret-color);
   --interactive-normal: var(--enterprise-surface-tertiary);
   --interactive-hover: var(--enterprise-surface-overlay);
@@ -90,6 +91,7 @@
   --link-external-color: var(--enterprise-link-color);
   --link-external-color-hover: var(--enterprise-link-hover-color);
   --link-unresolved-color: var(--enterprise-text-faint);
+  --link-unresolved-opacity: 1;
   --blockquote-border-color: var(--enterprise-control-border);
   --blockquote-color: var(--enterprise-hand-color);
   --code-background: var(--enterprise-surface-secondary);
@@ -103,14 +105,20 @@
   --code-string: var(--enterprise-success);
   --code-tag: var(--enterprise-danger);
   --code-value: var(--enterprise-warning);
+  --code-radius: var(--enterprise-code-radius);
+  --code-padding-x: var(--enterprise-code-padding);
+  --code-padding-y: var(--enterprise-code-padding);
+  --code-inline-background: var(--code-background);
+  --code-inline-border-color: var(--enterprise-hairline);
+  --code-inline-border-width: var(--enterprise-divider-width);
+  --code-inline-radius: var(--enterprise-radius-micro);
   --table-background: transparent;
   --table-border-color: var(--enterprise-hairline);
   --table-header-background: var(--enterprise-surface-secondary);
   --table-header-background-hover: var(--enterprise-surface-tertiary);
   --table-row-background-hover: var(--enterprise-hover);
-  --table-row-background-selected: var(--enterprise-accent-strong);
+  --table-selection: var(--enterprise-accent-strong);
   --table-text-color: var(--enterprise-text-normal);
-  --table-cell-padding: var(--enterprise-table-cell-padding);
   --checkbox-color: var(--enterprise-accent);
   --checkbox-color-hover: var(--enterprise-accent-hover);
   --checkbox-border-color: var(--enterprise-control-border);
@@ -128,7 +136,7 @@
   --nav-item-color-hover: var(--enterprise-text-normal);
   --nav-item-color-active: var(--enterprise-text-normal);
   --nav-item-background-hover: var(--enterprise-hover);
-  --nav-item-background-active: var(--enterprise-accent-soft);
+  --nav-item-background-active: transparent;
   --nav-indentation-guide-color: var(--enterprise-hairline);
   --tab-background-active: var(--enterprise-surface-primary);
   --tab-text-color: var(--enterprise-text-faint);
@@ -159,9 +167,7 @@
   --metadata-input-background-hover: var(--enterprise-hover);
   --metadata-input-text-color: var(--enterprise-text-normal);
   --metadata-label-text-color: var(--enterprise-text-faint);
-  --metadata-label-text-color-hover: var(--enterprise-text-muted);
   --metadata-label-font: var(--enterprise-font-mono);
-  --metadata-row-height: var(--enterprise-property-row-height);
   --scrollbar-bg: transparent;
   --scrollbar-thumb-bg: var(--enterprise-control-border);
   --scrollbar-active-thumb-bg: var(--enterprise-text-faint);
@@ -183,8 +189,6 @@
   --canvas-background: var(--enterprise-surface-primary);
   --canvas-card-label-color: var(--enterprise-text-faint);
   --canvas-dot-pattern: var(--enterprise-hairline);
-  --canvas-card-background: var(--enterprise-surface-secondary);
-  --canvas-card-border-color: var(--enterprise-hairline);
   --graph-node: var(--enterprise-text-normal);
   --graph-text: var(--enterprise-text-muted);
   --graph-line: var(--enterprise-control-border);
@@ -192,14 +196,22 @@
   --graph-node-focused: var(--enterprise-accent);
   --graph-node-tag: var(--enterprise-color-purple);
   --graph-node-attachment: var(--enterprise-color-cyan);
-  --graph-node-color: var(--enterprise-color-blue);
 
   /* Current Settings and form surfaces. */
   --setting-items-background: var(--enterprise-surface-primary);
   --setting-items-border-color: var(--enterprise-hairline);
   --setting-group-heading-color: var(--enterprise-text-heading-secondary);
-  --setting-group-heading-border-color: var(--enterprise-hairline);
   --input-shadow: none;
+  --input-border-width: var(--enterprise-divider-width);
+  --input-border-width-focus: var(--enterprise-focus-ring-width);
+  --dropdown-background: var(--enterprise-surface-secondary);
+  --dropdown-background-hover: var(--enterprise-surface-tertiary);
+
+  /* Obsidian defaults notice text to near-white, which needs a dark surface. */
+  --notice-background: var(--enterprise-surface-overlay);
+  --notice-color: var(--enterprise-text-normal);
+  --notice-border: var(--enterprise-divider-width) solid var(--enterprise-hairline);
+  --footnote-ref-background-hover: var(--enterprise-accent-soft);
 }
 
 .theme-dark {

@@ -34,10 +34,6 @@
   font-weight: var(--enterprise-bold-weight);
 }
 
-.nav-file-title.is-active {
-  box-shadow: inset var(--enterprise-divider-width) 0 0 var(--enterprise-accent);
-}
-
 .workspace-tab-header.is-active::before,
 .workspace-tab-header.is-active::after {
   display: none;
@@ -105,18 +101,23 @@ body.enterprise-compact-interface .view-header {
   background: var(--enterprise-hover);
 }
 
-.tree-item-self.mod-active {
-  color: var(--enterprise-text-normal);
-  background: var(--enterprise-accent-soft);
-}
-
 .search-result-file-title,
 .nav-file-title-content,
 .nav-folder-title-content {
   color: var(--enterprise-text-normal);
 }
 
-.search-result-file-matched-text,
-.nav-file-tag {
+.search-result-file-matched-text {
   color: var(--enterprise-text-muted);
+}
+
+.nav-file-tag {
+  color: var(--enterprise-text-faint);
+}
+
+/* The open file stays at full opacity and other items are dimmed. Items being
+   hovered, multi-selected, renamed, or dropped onto are also shown in full. */
+.nav-file-title:not(.is-active, .is-selected, .is-being-renamed, .is-being-dragged-over, :hover) .nav-file-title-content,
+.nav-folder-title:not(.is-active, .is-selected, .is-being-renamed, .is-being-dragged-over, :hover) .nav-folder-title-content {
+  opacity: var(--enterprise-nav-item-opacity);
 }

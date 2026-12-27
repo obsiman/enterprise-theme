@@ -7,7 +7,6 @@
 }
 
 .callout-title {
-  padding-inline-start: var(--enterprise-space-3);
   font-family: var(--enterprise-font-mono);
   font-size: 0.78em;
   font-weight: var(--enterprise-bold-weight);
@@ -101,6 +100,8 @@
   text-align: end;
 }
 
+/* Set only the border color. Obsidian owns each input's border style and
+   background, so borderless inputs such as property names stay borderless. */
 /* stylelint-disable-next-line no-descending-specificity -- form defaults intentionally precede the note-specific task control. */
 input[type="text"],
 input[type="search"],
@@ -108,22 +109,23 @@ input[type="email"],
 input[type="password"],
 input[type="number"],
 input[type="date"],
-textarea,
+textarea {
+  border-color: var(--enterprise-control-border);
+}
+
+/* Avoid the background shorthand here because it resets the arrow icon's
+   position and repeat values. */
 select,
 .dropdown {
   border: var(--enterprise-divider-width) solid var(--enterprise-control-border);
-  border-radius: var(--enterprise-radius-style);
-  background: var(--enterprise-surface-secondary);
-  color: var(--enterprise-text-normal);
 }
 
-input:focus-visible,
-textarea:focus-visible,
+/* Text inputs use Obsidian's focus ring through --input-border-width-focus.
+   The note editor is a role="textbox" element and must not be outlined. */
 select:focus-visible,
 button:focus-visible,
 .clickable-icon:focus-visible,
-[role="button"]:focus-visible,
-[role="textbox"]:focus-visible {
+[role="button"]:focus-visible {
   outline: var(--enterprise-focus-ring-width) solid var(--enterprise-accent);
   outline-offset: var(--enterprise-radius-micro);
 }
@@ -149,6 +151,12 @@ input[type="checkbox"] {
 input[type="checkbox"]:checked {
   border-color: var(--enterprise-accent);
   background-color: var(--enterprise-accent);
+}
+
+.notice {
+  border: var(--notice-border);
+  background-color: var(--notice-background);
+  color: var(--notice-color);
 }
 
 .tooltip {
@@ -188,7 +196,7 @@ body.enterprise-disable-handwriting .tooltip {
 }
 
 .metadata-property-value,
-.metadata-property-value input,
+.metadata-property-value input:not([type="checkbox"]),
 .metadata-property-value textarea {
   min-height: var(--enterprise-property-row-height);
 }

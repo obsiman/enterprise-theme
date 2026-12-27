@@ -4,4 +4,6 @@
 
 ==This highlight uses the configurable selection color and opacity.==
 
+Colored highlights: ==🔴red==, ==🟠orange==, ==🟡yellow==, ==🟢green==, ==🔵blue==, ==🟣purple==.
+
 Tags: #enterprise #fixtures/links
