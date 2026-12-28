@@ -32,6 +32,11 @@
   }
 }
 
+/* On a phone, settings have rounded cards, and Obsidian's own distance fits them. */
+.is-phone {
+  --setting-items-padding-x: var(--size-4-5);
+}
+
 @media (prefers-reduced-motion: reduce) {
   body {
     --enterprise-motion-duration: 0ms;
