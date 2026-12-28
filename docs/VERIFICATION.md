@@ -53,6 +53,13 @@ The theme was loaded in the actual application with a copy of the disposable vau
 
 * Obsidian 1.16.2 dark mode: measured contrast of visible text in Reading view, Live Preview, Source mode, sidebars, search, Graph, Bases, Canvas, Settings, menus, prompts, the delete dialog, and the Neutral and High contrast presets. All visible text measured at least 4.5:1. Graph labels are drawn on a canvas and were checked by eye.
 
+On 2026-12-28, these corrections were checked in Obsidian 1.16.2, in dark and light, and in phone emulation at 390 by 844:
+
+* The title of a note has room above it, also in a pane without a header.
+* Checkboxes are square, in notes, properties and settings.
+* Fields for a date with a time and folder pickers have the same border as other fields.
+* Headings and rows of settings start in one line on a desktop. On a phone, Obsidian's own distances fit its rounded cards.
+
 Not covered: physical mobile devices, light mode in Source mode and Graph, the presets in light mode, and individual Style Settings controls.
 
 Obsidian 1.16.2 does not apply a theme until the vault trust prompt is answered. Both answers load the theme.

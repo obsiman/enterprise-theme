@@ -75,6 +75,7 @@ body {
 
   /* Fixed physical tokens. */
   --enterprise-radius-micro: 2px;
+  --enterprise-radius-checkbox: 4px;
   --enterprise-radius-pill: 999px;
   --enterprise-space-1: 4px;
   --enterprise-space-2: 8px;

@@ -109,15 +109,17 @@ input[type="email"],
 input[type="password"],
 input[type="number"],
 input[type="date"],
+input[type="datetime-local"],
 textarea {
-  border-color: var(--enterprise-control-border);
+  border-color: var(--input-border-color);
 }
 
 /* Avoid the background shorthand here because it resets the arrow icon's
    position and repeat values. */
 select,
-.dropdown {
-  border: var(--enterprise-divider-width) solid var(--enterprise-control-border);
+.dropdown,
+.setting-item-control .combobox-button {
+  border: var(--enterprise-divider-width) solid var(--input-border-color);
 }
 
 /* Text inputs use Obsidian's focus ring through --input-border-width-focus.

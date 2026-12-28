@@ -934,6 +934,7 @@ body {
 
   /* Fixed physical tokens. */
   --enterprise-radius-micro: 2px;
+  --enterprise-radius-checkbox: 4px;
   --enterprise-radius-pill: 999px;
   --enterprise-space-1: 4px;
   --enterprise-space-2: 8px;
@@ -1228,7 +1229,7 @@ body.enterprise-preset-high-contrast.theme-light {
   --bold-weight: var(--enterprise-bold-weight);
   --bold-color: var(--enterprise-text-normal);
   --file-line-width: var(--enterprise-reading-width);
-  --file-margins: 0 var(--enterprise-content-padding-safe);
+  --file-margins: var(--enterprise-space-6) var(--enterprise-content-padding-safe);
   --file-margins-inline: var(--enterprise-content-padding-safe);
   --heading-spacing: var(--enterprise-heading-spacing);
   --p-spacing: var(--enterprise-paragraph-spacing);
@@ -1300,6 +1301,9 @@ body.enterprise-preset-high-contrast.theme-light {
   --table-row-background-hover: var(--enterprise-hover);
   --table-selection: var(--enterprise-accent-strong);
   --table-text-color: var(--enterprise-text-normal);
+
+  /* Round checkboxes would look like a choice of only one. */
+  --checkbox-radius: var(--enterprise-radius-checkbox);
   --checkbox-color: var(--enterprise-accent);
   --checkbox-color-hover: var(--enterprise-accent-hover);
   --checkbox-border-color: var(--enterprise-control-border);
@@ -1382,7 +1386,13 @@ body.enterprise-preset-high-contrast.theme-light {
   --setting-items-background: var(--enterprise-surface-primary);
   --setting-items-border-color: var(--enterprise-hairline);
   --setting-group-heading-color: var(--enterprise-text-heading-secondary);
+
+  /* The surfaces of settings are as quiet as the page, so headings and rows need the same start. */
+  --setting-items-padding-x: var(--enterprise-space-4);
   --input-shadow: none;
+
+  /* Obsidian has no variable for this. Plugins that draw a field of their own can use it. */
+  --input-border-color: var(--enterprise-control-border);
   --input-border-width: var(--enterprise-divider-width);
   --input-border-width-focus: var(--enterprise-focus-ring-width);
   --dropdown-background: var(--enterprise-surface-secondary);
@@ -1901,15 +1911,17 @@ input[type="email"],
 input[type="password"],
 input[type="number"],
 input[type="date"],
+input[type="datetime-local"],
 textarea {
-  border-color: var(--enterprise-control-border);
+  border-color: var(--input-border-color);
 }
 
 /* Avoid the background shorthand here because it resets the arrow icon's
    position and repeat values. */
 select,
-.dropdown {
-  border: var(--enterprise-divider-width) solid var(--enterprise-control-border);
+.dropdown,
+.setting-item-control .combobox-button {
+  border: var(--enterprise-divider-width) solid var(--input-border-color);
 }
 
 /* Text inputs use Obsidian's focus ring through --input-border-width-focus.
@@ -2272,6 +2284,11 @@ body.enterprise-compact-interface .view-header {
     min-height: 36px;
     min-width: 36px;
   }
+}
+
+/* On a phone, settings have rounded cards, and Obsidian's own distance fits them. */
+.is-phone {
+  --setting-items-padding-x: var(--size-4-5);
 }
 
 @media (prefers-reduced-motion: reduce) {
